@@ -1,0 +1,28 @@
+<%- include('partials/cabecera') %>
+<h1><%= titulo %></h1>
+<p>Total: <%= arrayPlataformas.length %> plataformas</p>
+
+<% if (arrayPlataformas.length > 0) { %>
+  <table class="table">
+    <thead class="table-dark">
+      <tr>
+        <th>Nombre</th>
+        <th>Fabricante</th>
+        <th>Año</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% arrayPlataformas.forEach(function(plat) { %>
+        <tr>
+          <td><%= plat.nombre %></td>
+          <td><%= plat.fabricante %></td>
+          <td><%= plat.anio %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } else { %>
+  <p>No hay plataformas registradas</p>
+<% } %>
+
+<%- include('partials/pie') %>
