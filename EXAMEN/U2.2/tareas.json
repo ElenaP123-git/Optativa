@@ -1,0 +1,5 @@
+[
+  { "titulo": "Repasar Event Loop", "hecha": true },
+  { "titulo": "Hacer ejercicios de promesas", "hecha": false },
+  { "titulo": "Subir practica a Git", "hecha": true }
+]
