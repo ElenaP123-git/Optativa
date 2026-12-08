@@ -6,8 +6,8 @@ app.set('view engine', 'ejs');
 app.set('views', __dirname + '/views');
 app.use(express.static(__dirname + '/public'));
 
-app.use('/', require('./routes/web'));
-app.use('/juegos', require('./routes/juegos'));
+app.use('/', require('../NODEJS/tienda-juegos2.7/routes/web'));
+app.use('/juegos', require('../NODEJS/tienda-juegos2.7/routes/juegos'));
 app.use('/plataformas', require('./routes/plataformas'));
 
 // 404
