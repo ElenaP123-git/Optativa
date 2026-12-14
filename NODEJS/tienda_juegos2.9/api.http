@@ -1,0 +1,72 @@
+@url = http://localhost:3000/api/juegos
+
+### 1. Todos (200)
+# @name lista
+GET {{url}}
+
+### Solo Switch
+GET {{url}}?plataforma=Switch
+
+### Precio máximo 30
+GET {{url}}?max=30
+
+### Combinados
+GET {{url}}?plataforma=PC&max=20
+
+### max no numérico (400)
+GET {{url}}?max=abc
+
+### Uno por id (200): envía antes "Todos"
+GET {{url}}/{{lista.response.body.$[0]._id}}
+
+### No existe (404)
+GET {{url}}/6650a1f2c3b4d5e6f7a8b9ff
+
+### Id no válido (400)
+GET {{url}}/abc
+
+### Para la pregunta del ejercicio 1
+GET {{url}}?plataforma=Xbox
+
+### 2. Crear (201)
+# @name nuevo
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Celeste", "plataforma": "PC", "precio": 19.99 }
+
+### Crear repetido (400)
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Celeste", "plataforma": "PC", "precio": 19.99 }
+
+### Precio negativo (400)
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Tetris", "plataforma": "PC", "precio": -5 }
+
+### Cambiar precio (200)
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "precio": 9.99 }
+
+### Precio no válido (400)
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "precio": -1 }
+
+### Título repetido (400)
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "titulo": "Minecraft" }
+
+### Borrar (204). Envíala otra vez para el 404
+DELETE {{url}}/{{nuevo.response.body._id}}
+
+### Quedan 6
+GET {{url}}
